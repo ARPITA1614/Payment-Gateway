@@ -1,0 +1,17 @@
+<h1>Products</h1>
+<% if params[:success] %>
+  <p style="color:green;">Payment Successful </p>
+<% elsif params[:canceled] %>
+  <p style="color:red;">Payment Cancelled </p>
+<% end %>
+
+<% @products.each do |product| %>
+  <div>
+    <h3><%= product.name %></h3>
+    <p>Price: ₹<%= product.price / 100 %></p>
+
+    <%= link_to "Buy Now",
+        checkout_path(product_id: product.id),
+        method: :post %>
+  </div>
+<% end %>
